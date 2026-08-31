@@ -1,0 +1,30 @@
+# Prebuild output
+node_modules
+.pnpm-store
+dist
+.next
+.turbo
+coverage
+
+# Git / tooling
+.git
+.gitignore
+.vscode
+
+# Local env — never bake secrets into image
+.env
+.env*.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Ignore everything that is not needed at runtime
+tmp-script
+plan
+logs
+deploy-api
+graphify-out
+playwright-report
+test-results
+*.log
+.DS_Store

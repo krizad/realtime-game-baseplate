@@ -63,13 +63,12 @@ All are fully playable and covered by unit + end-to-end socket tests.
 ### Prerequisites
 
 - Node.js ≥ 20.19.0
-- pnpm 9.1.0
+- pnpm 9.1.0 (or use `make`/Docker if you prefer)
 
-### Install & run
+### Run with pnpm (Turborepo) — zero config
 
 ```bash
 pnpm install
-cp .env.example .env     # only needed to override defaults
 pnpm dev
 ```
 
@@ -77,7 +76,27 @@ pnpm dev
 - API: http://localhost:3001
 - Swagger docs (dev): http://localhost:3001/api
 
-> No database required. Game state is in-memory by design.
+No `.env` or database required — app defaults are baked in, and ports can be
+overridden with `PORT` (api) and `WEB_PORT` (web). There is also a
+`Makefile`:
+
+```bash
+make dev      # pnpm dev
+make docker   # docker compose up --build  (production image)
+make docker-dev  # docker compose -f docker-compose.dev.yml up --build  (hot reload)
+```
+
+### Run with Docker
+
+```bash
+# production-style single container (web:3000 + api:3001)
+docker compose up --build
+
+# dev with source mounted (hot reload)
+docker compose -f docker-compose.dev.yml up --build
+```
+
+For Docker, `Dockerfile` has two targets: `dev` and `prod`.
 
 ### Tests
 

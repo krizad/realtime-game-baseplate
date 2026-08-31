@@ -1,0 +1,17 @@
+services:
+  app:
+    build:
+      context: .
+      target: dev
+    image: realtime-game-baseplate-dev
+    ports:
+      - "3000:3000"
+      - "3001:3001"
+    environment:
+      - PORT=3001
+      - CORS_ORIGIN=http://localhost:3000,http://127.0.0.1:3000
+    volumes:
+      # Mount source for hot reload; node_modules stays in the image.
+      - ./apps:/app/apps
+      - ./packages:/app/packages
+    command: pnpm dev

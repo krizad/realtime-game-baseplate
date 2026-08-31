@@ -1,0 +1,15 @@
+services:
+  app:
+    build:
+      context: .
+      target: prod
+      args:
+        NEXT_PUBLIC_API_URL: http://localhost:3001
+    image: realtime-game-baseplate
+    restart: unless-stopped
+    ports:
+      - "3000:3000" # Next.js web
+      - "3001:3001" # NestJS API
+    environment:
+      - PORT=3001
+      - CORS_ORIGIN=http://localhost:3000,http://127.0.0.1:3000
