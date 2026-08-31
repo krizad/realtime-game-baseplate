@@ -1,0 +1,24 @@
+# Render Blueprint — deploy the NestJS + Socket.io API.
+# Connect this repo to Render; Render reads render.yaml and creates the service.
+# Replace YOUR_VERCEL_URL with the deployed web app origin in CORS_ORIGIN.
+
+services:
+  - type: web
+    name: realtime-game-baseplate-api
+    runtime: node
+    plan: free
+    buildCommand: npm install -g pnpm@9.1.0 && pnpm install --frozen-lockfile && pnpm build --filter=api
+    startCommand: pnpm --filter api start:prod
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 20.19.0
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 10000
+      - key: CORS_ORIGIN
+        sync: false
+      # Optional — only needed for the Who Am I "AI generated" word mode.
+      - key: GEMINI_API_KEY
+        sync: false

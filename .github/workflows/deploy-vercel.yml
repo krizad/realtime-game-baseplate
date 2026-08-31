@@ -1,0 +1,33 @@
+name: Deploy Web (Vercel)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    concurrency:
+      group: vercel-${{ github.ref }}
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@v4
+
+      # Connect your Vercel project to this repo, then add these secrets
+      # (Vercel Account Settings -> Tokens, and the Vercel project settings):
+      #   VERCEL_TOKEN, VERCEL_ORG_ID, VERCEL_PROJECT_ID
+      # Also set the NEXT_PUBLIC_API_URL env var to your deployed API origin
+      # in the Vercel project settings (Vercel bakes it in at build time).
+      - name: Deploy to Vercel
+        uses: amondnet/vercel-action@v25
+        with:
+          vercel-token: ${{ secrets.VERCEL_TOKEN }}
+          vercel-org-id: ${{ secrets.VERCEL_ORG_ID }}
+          vercel-project-id: ${{ secrets.VERCEL_PROJECT_ID }}
+          working-directory: ./apps/web
+          # Production on main, preview on pull requests.
+          vercel-args: ${{ github.event_name == 'pull_request' && '--preview' || '--prod' }}

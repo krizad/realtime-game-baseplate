@@ -180,9 +180,30 @@ realtime-game-baseplate/
 
 ## Deployment
 
-- **Web** → Vercel (set `NEXT_PUBLIC_API_URL` to your API).
-- **API** → Render / Koyeb / Fly.io (set `PORT`, `CORS_ORIGIN`).
-- No database to provision — it's in-memory.
+The Docker story (`docker compose up --build`) is the simplest way to run the
+whole stack. To host it publicly:
+
+### API server → Render
+
+A `render.yaml` Blueprint ships with the repo. Connect the repo to Render and
+it scaffolds the API service automatically (build via pnpm, run `node
+dist/main`, health check at `/health`).
+
+1. In Render: **New → Blueprint**, select this repo.
+2. Set `CORS_ORIGIN` to your deployed web origin (e.g. `https://your-web.vercel.app`).
+3. Optionally set `GEMINI_API_KEY` for the Who Am I AI word mode.
+
+### Web app → Vercel
+
+`.github/workflows/deploy-vercel.yml` deploys `apps/web` via the
+`amondnet/vercel-action` on push (production on `main`, preview on PRs).
+
+1. Create a Vercel project connected to this repo (root: `apps/web`).
+2. Add GitHub secrets: `VERCEL_TOKEN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`.
+3. Set `NEXT_PUBLIC_API_URL` to your deployed API origin (Vercel bakes it in
+   at build time).
+
+> No database to provision — all game state is in-memory.
 
 ## Contributing
 
