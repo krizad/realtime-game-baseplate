@@ -1,15 +1,33 @@
-import { APP_VERSION } from '@repo/types';
+'use client';
+
+import { useEffect } from 'react';
+import { useGameStore } from '@/store/useGameStore';
+import { HomeView } from '@/components/lobby/HomeView';
+import { LobbyView } from '@/components/lobby/LobbyView';
+import { GameView } from '@/components/games/GameView';
 
 export default function Home() {
+  const connect = useGameStore((s) => s.connect);
+  const room = useGameStore((s) => s.room);
+
+  useEffect(() => {
+    connect();
+  }, [connect]);
+
+  if (room) {
+    return (
+      <main className="flex min-h-screen flex-col">
+        <div className="mx-auto w-full max-w-3xl flex-1">
+          <LobbyView />
+          <GameView />
+        </div>
+      </main>
+    );
+  }
+
   return (
-    <main className="flex min-h-screen flex-col items-center justify-center p-8">
-      <h1 className="text-3xl font-bold">Realtime Game Baseplate</h1>
-      <p className="mt-3 text-sm text-neutral-500">
-        Server-authoritative realtime multiplayer games — Next.js + NestJS + Socket.io
-      </p>
-      <span className="mt-6 rounded-full bg-neutral-200 px-3 py-1 text-xs font-medium">
-        {APP_VERSION}
-      </span>
+    <main className="min-h-screen">
+      <HomeView />
     </main>
   );
 }

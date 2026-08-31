@@ -34,11 +34,11 @@ class FakeGameAdapter implements GameAdapter {
     return ctx.room;
   }
 
-  handleDisconnect(_ctx: GameContext): null {
+  handleDisconnect(): null {
     return null;
   }
 
-  remapSocketIds(_room: RoomState, _old: string, _new: string): void {
+  remapSocketIds(): void {
     // no-op
   }
 
