@@ -23,26 +23,28 @@ export function HomeView() {
   };
 
   return (
-    <div className="mx-auto w-full max-w-xl px-4 py-10">
-      <h1 className="text-center text-3xl font-bold">Realtime Game Baseplate</h1>
-      <p className="mt-2 text-center text-sm text-neutral-500">
-        {connected ? t('platform.connected') : t('platform.connecting')}
-      </p>
+    <div className="mx-auto w-full max-w-xl px-4 py-12">
+      <header className="text-center">
+        <div className="mx-auto h-1 w-16 rounded-full bg-gradient-to-r from-indigo-400 via-fuchsia-400 to-cyan-300" />
+        <h1 className="mt-4 font-display text-4xl font-bold tracking-tight">
+          <span className="gradient-text">Realtime Game Baseplate</span>
+        </h1>
+        <p className="mt-2 text-sm text-muted">
+          {connected ? t('platform.connected') : t('platform.connecting')}
+        </p>
+      </header>
 
-      <div className="mt-8 rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm">
-        <label className="text-sm font-medium">{t('platform.displayName')}</label>
+      <div className="card mt-8 p-5">
+        <label className="label">{t('platform.displayName')}</label>
         <div className="mt-2 flex gap-2">
           <input
             value={nameInput}
             onChange={(e) => setNameInput(e.target.value)}
             onBlur={commitName}
             placeholder={t('platform.enterNamePlaceholder')}
-            className="flex-1 rounded-lg border border-neutral-300 px-3 py-2 text-sm outline-none focus:border-blue-500"
+            className="input"
           />
-          <button
-            onClick={commitName}
-            className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
-          >
+          <button onClick={commitName} className="btn-primary shrink-0">
             {t('platform.enterGame')}
           </button>
         </div>
@@ -55,28 +57,32 @@ export function HomeView() {
             disabled={!connected || !myName}
             onClick={() => createRoom(gameType)}
             className={cn(
-              'rounded-xl border p-4 text-left transition',
-              'disabled:cursor-not-allowed disabled:opacity-50',
-              'hover:border-blue-400 hover:shadow-md',
+              'card group p-4 text-left transition disabled:cursor-not-allowed disabled:opacity-40',
+              'hover:-translate-y-0.5 hover:border-fuchsia-400/40',
             )}
           >
-            <div className="text-base font-semibold">{t(`games.${gameType}.name`)}</div>
-            <div className="mt-1 text-xs text-neutral-500">{t(`games.${gameType}.tagline`)}</div>
+            <div className="font-display text-base font-semibold">
+              {t(`games.${gameType}.name`)}
+            </div>
+            <div className="mt-1 text-xs text-muted">{t(`games.${gameType}.tagline`)}</div>
+            <div className="mt-3 text-xs font-medium text-indigo-300 opacity-0 transition group-hover:opacity-100">
+              {t('platform.createRoom')} →
+            </div>
           </button>
         ))}
       </div>
 
-      <div className="mt-6 flex gap-2">
+      <div className="card mt-6 flex gap-2 p-5">
         <input
           value={code}
           onChange={(e) => setCode(e.target.value.toUpperCase())}
           placeholder={t('platform.roomCodePlaceholder')}
-          className="flex-1 rounded-lg border border-neutral-300 px-3 py-2 text-sm uppercase outline-none focus:border-blue-500"
+          className="input uppercase"
         />
         <button
           onClick={() => myName && code && joinRoom(code)}
           disabled={!connected || !myName || !code}
-          className="rounded-lg bg-neutral-800 px-4 py-2 text-sm font-medium text-white hover:bg-neutral-900 disabled:opacity-50"
+          className="btn-ghost shrink-0"
         >
           {t('platform.joinRoom')}
         </button>

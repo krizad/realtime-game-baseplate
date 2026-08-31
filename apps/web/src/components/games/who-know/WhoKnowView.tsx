@@ -39,19 +39,19 @@ export function WhoKnowView() {
       <div className="mx-auto w-full max-w-xl px-4 py-8 text-center">
         <h2 className="text-2xl font-black">{winnerLabel}</h2>
         {secretWord && (
-          <p className="mt-3 text-sm text-neutral-500">
+          <p className="mt-3 text-sm text-muted">
             {t('gameWhoKnow.secretWordWas')} <span className="font-semibold">{secretWord}</span>
           </p>
         )}
         {insider && room.winner === 'COMMONERS' && (
-          <p className="mt-1 text-sm text-neutral-500">
+          <p className="mt-1 text-sm text-muted">
             {t('gameWhoKnow.insiderWas')} <span className="font-semibold">{insider.name}</span>
           </p>
         )}
         {isRoomHost && (
           <button
             onClick={resetGame}
-            className="mt-6 rounded-lg bg-blue-600 px-6 py-2 font-medium text-white hover:bg-blue-700"
+            className="mt-6 rounded-lg bg-indigo-600 px-6 py-2 font-medium text-white hover:bg-indigo-500"
           >
             {t('gameWhoKnow.playAgain')}
           </button>
@@ -74,7 +74,7 @@ export function WhoKnowView() {
               value={wordInput}
               onChange={(e) => setWordInput(e.target.value)}
               placeholder={t('gameWhoKnow.secretWordPlaceholder')}
-              className="flex-1 rounded-lg border border-neutral-300 px-3 py-2 text-sm"
+              className="flex-1 rounded-lg border border-border px-3 py-2 text-sm"
             />
             <button
               onClick={() => {
@@ -89,7 +89,7 @@ export function WhoKnowView() {
             </button>
           </div>
         ) : (
-          <div className="mt-4 rounded-lg bg-neutral-100 p-4 text-sm text-neutral-500">
+          <div className="mt-4 rounded-lg bg-white/5 p-4 text-sm text-muted">
             {t('gameWhoKnow.waitingWord')}
           </div>
         )}
@@ -108,20 +108,20 @@ export function WhoKnowView() {
     return (
       <div className="mx-auto w-full max-w-xl px-4 py-8 text-center">
         <h2 className="text-lg font-bold">{t('gameWhoKnow.questioning')}</h2>
-        <p className="mt-2 text-sm text-neutral-500">{roleHint}</p>
+        <p className="mt-2 text-sm text-muted">{roleHint}</p>
         {isRoomHost && (
           <div className="mt-6 flex flex-col gap-2">
             {room.endTime && (
               <button
                 onClick={() => gameAction('STOP_TIMER')}
-                className="rounded-lg border border-neutral-300 px-4 py-2 text-sm hover:bg-neutral-100"
+                className="rounded-lg border border-border px-4 py-2 text-sm hover:bg-white/5"
               >
                 {t('gameWhoKnow.stopTimer')}
               </button>
             )}
             <button
               onClick={() => gameAction('END_QUESTIONING')}
-              className="rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
+              className="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-500"
             >
               {t('gameWhoKnow.endQuestioning')}
             </button>
@@ -142,7 +142,7 @@ export function WhoKnowView() {
           <p className="mt-4 text-sm text-green-600">{t('gameWhoKnow.voteCast')}</p>
         ) : (
           <>
-            <p className="mt-2 text-sm text-neutral-500">{t('gameWhoKnow.voting')}</p>
+            <p className="mt-2 text-sm text-muted">{t('gameWhoKnow.voting')}</p>
             <ul className="mt-4 space-y-2">
               {candidates.map((p) => (
                 <li key={p.id}>
@@ -151,7 +151,7 @@ export function WhoKnowView() {
                       gameAction('SUBMIT_VOTE', { targetId: p.socketId });
                       setVoteTarget(p.socketId);
                     }}
-                    className="w-full rounded-lg border border-neutral-300 px-4 py-2 text-left hover:border-blue-500"
+                    className="w-full rounded-lg border border-border px-4 py-2 text-left hover:border-indigo-400"
                   >
                     {p.name}
                   </button>
@@ -161,7 +161,7 @@ export function WhoKnowView() {
           </>
         )}
         {voteTarget && !iVoted && (
-          <p className="mt-3 text-xs text-neutral-400">{t('gameWhoKnow.waitingVotes')}</p>
+          <p className="mt-3 text-xs text-muted">{t('gameWhoKnow.waitingVotes')}</p>
         )}
       </div>
     );

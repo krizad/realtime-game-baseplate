@@ -16,9 +16,9 @@ function PlaceholderGame({ gameType }: { gameType: GameType }) {
   const { t } = useTranslate();
   return (
     <div className="flex flex-1 items-center justify-center p-8">
-      <div className="text-center">
-        <p className="text-sm text-neutral-400">Game view coming soon</p>
-        <p className="mt-1 font-medium">{t(`games.${gameType}.name`)}</p>
+      <div className="card p-8 text-center">
+        <p className="text-sm text-muted">Game view coming soon</p>
+        <p className="mt-1 font-display font-medium">{t(`games.${gameType}.name`)}</p>
       </div>
     </div>
   );

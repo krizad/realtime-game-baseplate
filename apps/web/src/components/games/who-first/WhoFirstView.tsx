@@ -38,7 +38,7 @@ export function WhoFirstView() {
 
   return (
     <div className="mx-auto flex w-full max-w-lg flex-1 flex-col items-center justify-center px-4 py-8 text-center">
-      <p className="text-sm text-neutral-500">
+      <p className="text-sm text-muted">
         {t('whoFirst.round')} {state.currentRound}
         {state.maxRounds > 0 ? ` / ${state.maxRounds}` : ''}
       </p>
@@ -76,24 +76,24 @@ export function WhoFirstView() {
         )}
 
         {state.phase === 'ACTIVE' && iPressed && (
-          <p className="text-lg font-medium text-neutral-500">{t('whoFirst.pressed')}</p>
+          <p className="text-lg font-medium text-muted">{t('whoFirst.pressed')}</p>
         )}
 
         {(state.phase === 'COUNTDOWN' || state.phase === 'ACTIVE') && !iPressed && (
-          <p className="text-sm text-neutral-400">{t('whoFirst.ready')}</p>
+          <p className="text-sm text-muted">{t('whoFirst.ready')}</p>
         )}
 
         {isHost && state.phase === 'ROUND_RESULT' && (
           <div className="flex gap-3">
             <button
               onClick={() => gameAction('NEXT_ROUND')}
-              className="rounded-lg bg-blue-600 px-4 py-2 font-medium text-white hover:bg-blue-700"
+              className="rounded-lg bg-indigo-600 px-4 py-2 font-medium text-white hover:bg-indigo-500"
             >
               {t('whoFirst.nextRound')}
             </button>
             <button
               onClick={() => gameAction('END_GAME')}
-              className="rounded-lg border border-neutral-300 px-4 py-2 font-medium hover:bg-neutral-100"
+              className="rounded-lg border border-border px-4 py-2 font-medium hover:bg-white/5"
             >
               {t('whoFirst.endGame')}
             </button>
@@ -101,7 +101,7 @@ export function WhoFirstView() {
         )}
 
         {isHost && state.phase === 'ROUND_RESULT' && !state.presses.some((p) => !p.isPenalty) && (
-          <p className="text-xs text-neutral-400">{t('whoFirst.hostStartsPrompt')}</p>
+          <p className="text-xs text-muted">{t('whoFirst.hostStartsPrompt')}</p>
         )}
       </div>
     </div>

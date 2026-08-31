@@ -11,6 +11,13 @@ const config: Config = {
       colors: {
         background: 'var(--background)',
         foreground: 'var(--foreground)',
+        card: 'var(--card)',
+        border: 'var(--border)',
+        muted: 'var(--muted)',
+      },
+      fontFamily: {
+        sans: ['var(--font-plex)', 'system-ui', 'sans-serif'],
+        display: ['var(--font-display)', 'var(--font-plex)', 'sans-serif'],
       },
     },
   },

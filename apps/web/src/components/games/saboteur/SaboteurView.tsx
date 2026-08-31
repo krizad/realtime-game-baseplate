@@ -67,7 +67,7 @@ export function SaboteurView() {
         const isPlacement = validPlacements.some((p) => p.x === x && p.y === y);
         const revealed = isGoal ? state.revealedGoals[goalIndex] : null;
 
-        let bg = 'bg-neutral-200';
+        let bg = 'bg-white/10';
         if (isStart) bg = 'bg-emerald-300';
         else if (isGoal)
           bg =
@@ -76,7 +76,7 @@ export function SaboteurView() {
               : revealed === 'STONE'
                 ? 'bg-stone-400'
                 : 'bg-amber-100';
-        else if (cell) bg = 'bg-neutral-400';
+        else if (cell) bg = 'bg-white/15';
         if (isPlacement) bg = 'bg-blue-200 ring-2 ring-blue-400';
 
         cells.push(
@@ -153,12 +153,12 @@ export function SaboteurView() {
           ? t('gameSaboteur.saboteursWin')
           : t('gameSaboteur.minersWin');
       return (
-        <div className="rounded-lg bg-neutral-100 p-4 text-center">
+        <div className="rounded-lg bg-white/5 p-4 text-center">
           <p className="text-lg font-bold">{winner}</p>
           {phase === SaboteurPhase.ROUND_END && isHost && (
             <button
               onClick={() => gameAction('NEXT_ROUND')}
-              className="mt-3 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700"
+              className="mt-3 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-500"
             >
               {t('gameSaboteur.nextRound')}
             </button>
@@ -181,7 +181,7 @@ export function SaboteurView() {
 
   return (
     <div className="mx-auto w-full max-w-2xl px-4 py-6">
-      <div className="flex items-center justify-between text-sm text-neutral-500">
+      <div className="flex items-center justify-between text-sm text-muted">
         <span>
           {t('gameSaboteur.round')} {state.round}
         </span>
@@ -191,8 +191,8 @@ export function SaboteurView() {
         <span>{isMyTurn ? t('gameSaboteur.yourTurn') : t('gameSaboteur.waitingTurn')}</span>
       </div>
 
-      <div className="mt-3 rounded-xl border border-neutral-200 bg-white p-3">
-        <div className="text-xs font-medium text-neutral-500">
+      <div className="mt-3 rounded-xl border border-border bg-card p-3">
+        <div className="text-xs font-medium text-muted">
           {role === SaboteurRole.SABOTEUR
             ? t('gameSaboteur.roleSaboteur')
             : t('gameSaboteur.roleMiner')}
@@ -202,7 +202,7 @@ export function SaboteurView() {
 
       {renderResults()}
 
-      <div className="mt-4 rounded-xl border border-neutral-200 bg-white p-4">
+      <div className="mt-4 rounded-xl border border-border bg-card p-4">
         <p className="text-sm font-medium">{t('gameSaboteur.yourHand')}</p>
         <div className="mt-2 flex flex-wrap gap-2">
           {hand.map((card, i) => (
@@ -211,8 +211,8 @@ export function SaboteurView() {
               onClick={() => setSelCard(selCard === i ? null : i)}
               className={
                 selCard === i
-                  ? 'rounded-lg border-2 border-blue-500 px-3 py-2 text-sm'
-                  : 'rounded-lg border border-neutral-300 px-3 py-2 text-sm hover:border-blue-400'
+                  ? 'rounded-lg border-2 border-indigo-400 px-3 py-2 text-sm'
+                  : 'rounded-lg border border-border px-3 py-2 text-sm hover:border-fuchsia-400/40'
               }
             >
               {card.cardId.replace(/^path-|^action-/, '')}
@@ -223,13 +223,13 @@ export function SaboteurView() {
         {selCard !== null && isMyTurn && (
           <div className="mt-3">
             {selectedDef?.kind === 'PATH' ? (
-              <p className="text-xs text-neutral-500">{t('gameSaboteur.placeOnBoard')}</p>
+              <p className="text-xs text-muted">{t('gameSaboteur.placeOnBoard')}</p>
             ) : isMyAction ? (
               <div className="space-y-2 text-sm">
                 {(actionKind === SaboteurActionKind.BREAK ||
                   actionKind === SaboteurActionKind.REPAIR) && (
                   <>
-                    <p className="text-xs text-neutral-500">{t('gameSaboteur.chooseTarget')}</p>
+                    <p className="text-xs text-muted">{t('gameSaboteur.chooseTarget')}</p>
                     <div className="flex flex-wrap gap-2">
                       {players
                         .filter((id) => id !== socketId)
@@ -239,8 +239,8 @@ export function SaboteurView() {
                             onClick={() => setSelTarget(selTarget === id ? '' : id)}
                             className={
                               selTarget === id
-                                ? 'rounded-lg bg-blue-500 px-3 py-1.5 text-white'
-                                : 'rounded-lg border border-neutral-300 px-3 py-1.5'
+                                ? 'rounded-lg bg-indigo-500 px-3 py-1.5 text-white'
+                                : 'rounded-lg border border-border px-3 py-1.5'
                             }
                           >
                             {players.find((p) => p === id) ?? id}
@@ -265,7 +265,7 @@ export function SaboteurView() {
                 )}
                 {actionKind === SaboteurActionKind.MAP && (
                   <>
-                    <p className="text-xs text-neutral-500">{t('gameSaboteur.chooseTarget')}</p>
+                    <p className="text-xs text-muted">{t('gameSaboteur.chooseTarget')}</p>
                     <div className="flex gap-2">
                       {[0, 1, 2].map((g) => (
                         <button
@@ -273,8 +273,8 @@ export function SaboteurView() {
                           onClick={() => setSelGoal(selGoal === g ? null : g)}
                           className={
                             selGoal === g
-                              ? 'rounded-lg bg-blue-500 px-3 py-1.5 text-white'
-                              : 'rounded-lg border border-neutral-300 px-3 py-1.5'
+                              ? 'rounded-lg bg-indigo-500 px-3 py-1.5 text-white'
+                              : 'rounded-lg border border-border px-3 py-1.5'
                           }
                         >
                           {g + 1}
@@ -295,7 +295,7 @@ export function SaboteurView() {
                   </>
                 )}
                 {actionKind === SaboteurActionKind.ROCKFALL && (
-                  <p className="text-xs text-neutral-500">
+                  <p className="text-xs text-muted">
                     ROCKFALL: (target selection via board not wired) — discard instead
                   </p>
                 )}
@@ -307,7 +307,7 @@ export function SaboteurView() {
                 gameAction('DISCARD', { cardIndex: selCard });
                 setSelCard(null);
               }}
-              className="mt-2 rounded-lg border border-neutral-300 px-4 py-1.5 text-xs hover:bg-neutral-100"
+              className="mt-2 rounded-lg border border-border px-4 py-1.5 text-xs hover:bg-white/5"
             >
               {t('gameSaboteur.discard')}
             </button>
@@ -317,9 +317,9 @@ export function SaboteurView() {
 
       {/* Log */}
       {state.log?.length > 0 && (
-        <div className="mt-4 rounded-xl border border-neutral-200 bg-white p-4 text-xs">
+        <div className="mt-4 rounded-xl border border-border bg-card p-4 text-xs">
           <p className="text-sm font-medium">{t('gameSaboteur.log')}</p>
-          <ul className="mt-2 space-y-1 text-neutral-500">
+          <ul className="mt-2 space-y-1 text-muted">
             {state.log.slice(-8).map((e) => (
               <li key={e.seq}>
                 {players.find((p) => p === e.playerId) ?? e.playerId}: {e.kind}

@@ -16,37 +16,38 @@ export function LobbyView() {
   const count = room.players.length;
 
   return (
-    <div className="mx-auto w-full max-w-xl px-4 py-8">
+    <div className="card mx-auto w-full max-w-xl p-6">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-xl font-bold">{t(`games.${room.gameType}.name`)}</h2>
-          <p className="text-sm text-neutral-500">
+          <h2 className="font-display text-xl font-bold">
+            <span className="gradient-text">{t(`games.${room.gameType}.name`)}</span>
+          </h2>
+          <p className="text-sm text-muted">
             #{room.code} · {count} {t('platform.playersInRoom')}
           </p>
         </div>
-        <button
-          onClick={leaveRoom}
-          className="rounded-lg border border-neutral-300 px-3 py-2 text-sm hover:bg-neutral-100"
-        >
+        <button onClick={leaveRoom} className="btn-ghost">
           {t('platform.leave')}
         </button>
       </div>
 
       <ul className="mt-6 space-y-2">
-        {room.players.map((p) => (
+        {room.players.map((player) => (
           <li
-            key={p.id}
-            className="flex items-center gap-3 rounded-lg border border-neutral-200 bg-white px-4 py-3"
+            key={player.id}
+            className="flex items-center gap-3 rounded-xl border border-border bg-white/[0.03] px-4 py-3"
           >
-            <span className="text-xl">{p.avatar ?? '🙂'}</span>
-            <span className="font-medium">{p.name}</span>
-            {p.socketId === room.roomHostId && (
-              <span className="rounded-full bg-amber-100 px-2 py-0.5 text-xs text-amber-700">
+            <span className="grid h-9 w-9 place-items-center rounded-full bg-gradient-to-br from-indigo-500/30 to-fuchsia-500/30 text-xl">
+              {player.avatar ?? '🙂'}
+            </span>
+            <span className="font-medium">{player.name}</span>
+            {player.socketId === room.roomHostId && (
+              <span className="rounded-full bg-amber-400/15 px-2 py-0.5 text-xs font-medium text-amber-300">
                 {t('platform.host')}
               </span>
             )}
-            {p.socketId === socketId && (
-              <span className="text-xs text-neutral-400">({t('platform.you')})</span>
+            {player.socketId === socketId && (
+              <span className="text-xs text-muted">({t('platform.you')})</span>
             )}
           </li>
         ))}
@@ -56,7 +57,7 @@ export function LobbyView() {
         <button
           onClick={isHost ? startGame : undefined}
           disabled={!isHost}
-          className="mt-6 w-full rounded-lg bg-green-600 py-3 font-medium text-white hover:bg-green-700 disabled:cursor-not-allowed disabled:opacity-50"
+          className="btn-primary mt-6 w-full py-3"
         >
           {t('platform.startGame')}
         </button>
