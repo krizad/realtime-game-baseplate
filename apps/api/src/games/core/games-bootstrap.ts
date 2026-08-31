@@ -3,6 +3,7 @@ import { GameRegistry } from './game-registry';
 import { GameAdapter } from './game-adapter';
 import { WhoFirstAdapter } from '../who-first/who-first.adapter';
 import { WhoAmIAdapter } from '../who-am-i/who-am-i.adapter';
+import { WhoKnowAdapter } from '../who-know/who-know.adapter';
 
 /**
  * Single place to register every game adapter. Add a new game by:
@@ -17,9 +18,10 @@ export class GamesBootstrap implements OnApplicationBootstrap {
     private readonly registry: GameRegistry,
     whoFirstAdapter: WhoFirstAdapter,
     whoAmIAdapter: WhoAmIAdapter,
+    whoKnowAdapter: WhoKnowAdapter,
   ) {
     // [REGISTER-GAMES] Add new GameAdapters here.
-    this.adapters = [whoFirstAdapter, whoAmIAdapter];
+    this.adapters = [whoFirstAdapter, whoAmIAdapter, whoKnowAdapter];
   }
 
   onApplicationBootstrap(): void {

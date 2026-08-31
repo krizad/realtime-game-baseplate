@@ -5,6 +5,7 @@ import { useGameStore } from '@/store/useGameStore';
 import { useTranslate } from '@/hooks/useTranslate';
 import { WhoFirstView } from './who-first/WhoFirstView';
 import { WhoAmIView } from './who-am-i/WhoAmIView';
+import { WhoKnowView } from './who-know/WhoKnowView';
 
 /**
  * Maps a running game (room.gameType) to its view component. Ported games
@@ -43,6 +44,12 @@ export function GameView() {
       return (
         <div className="flex flex-1 flex-col">
           <WhoAmIView />
+        </div>
+      );
+    case GameType.WHO_KNOW:
+      return (
+        <div className="flex flex-1 flex-col">
+          <WhoKnowView />
         </div>
       );
     default:

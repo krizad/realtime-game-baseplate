@@ -12,4 +12,5 @@ export const SUPPORTED_GAME_TYPES: GameType[] = [
   // registry) to make it selectable on the home screen.
   GameType.WHO_FIRST,
   GameType.WHO_AM_I,
+  GameType.WHO_KNOW,
 ];

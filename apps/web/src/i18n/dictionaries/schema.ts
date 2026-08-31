@@ -102,4 +102,27 @@ export interface Dictionary {
     correct: string;
     incorrect: string;
   };
+  gameWhoKnow: {
+    setSecretWord: string;
+    secretWordPlaceholder: string;
+    confirmWord: string;
+    waitingWord: string;
+    questioning: string;
+    stopTimer: string;
+    endQuestioning: string;
+    voting: string;
+    voteFor: string;
+    voteCast: string;
+    waitingVotes: string;
+    insiderWins: string;
+    commonersWin: string;
+    timeout: string;
+    secretWordWas: string;
+    insiderWas: string;
+    playAgain: string;
+    youAreHost: string;
+    youAreInsider: string;
+    youAreCommoner: string;
+    hostSetup: string;
+  };
 }
