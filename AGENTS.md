@@ -68,11 +68,11 @@ generic `game_action` event. `GamesService` delegates resolution/lifecycle to th
 
 ## Monorepo boundaries
 
-| Package          | Contains                              | Import rules              |
-| ---------------- | ------------------------------------- | ------------------------- |
-| `@repo/types`    | shared types, enums, `SOCKET_EVENTS`  | imported by api + web     |
-| `apps/web`       | Next.js frontend                      | must NOT import from api  |
-| `apps/api`       | NestJS backend                        | must NOT import from web  |
+| Package       | Contains                             | Import rules             |
+| ------------- | ------------------------------------ | ------------------------ |
+| `@repo/types` | shared types, enums, `SOCKET_EVENTS` | imported by api + web    |
+| `apps/web`    | Next.js frontend                     | must NOT import from api |
+| `apps/api`    | NestJS backend                       | must NOT import from web |
 
 ## AI Agent workflows & temp scripts
 

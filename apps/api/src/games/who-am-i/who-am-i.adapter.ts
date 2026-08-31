@@ -141,7 +141,9 @@ export class WhoAmIAdapter implements GameAdapter {
     const lang = (room.config.language as 'en' | 'th') ?? 'th';
     const isThai = lang === 'th';
     const langLabel = isThai ? 'Thai' : 'English';
-    const example = isThai ? '["หมูปิ้ง", "ช้าง", "นายกรัฐมนตรี"]' : '["Elephant", "Harry Potter", "Pizza"]';
+    const example = isThai
+      ? '["หมูปิ้ง", "ช้าง", "นายกรัฐมนตรี"]'
+      : '["Elephant", "Harry Potter", "Pizza"]';
     const category = room.config.wordCategory || (isThai ? 'สิ่งของรอบตัว' : 'Random things');
 
     let words: string[] = [];
@@ -189,7 +191,10 @@ Output ONLY a JSON array containing exactly ${count} strings. No markdown.`;
           contents: prompt,
           config: { responseMimeType: 'application/json', abortSignal: controller.signal },
         });
-        const cleanText = (response.text ?? '').replace(/```json/g, '').replace(/```/g, '').trim();
+        const cleanText = (response.text ?? '')
+          .replace(/```json/g, '')
+          .replace(/```/g, '')
+          .trim();
         const parsed = JSON.parse(cleanText) as unknown;
         if (Array.isArray(parsed)) {
           return [
@@ -291,7 +296,9 @@ Output ONLY a JSON array containing exactly ${count} strings. No markdown.`;
   private assignShuffledWords(room: RoomState, gameState: WhoAmIGameState): void {
     const players = this.eligiblePlayers(room).filter((p) => p.connected !== false);
     const playerIds = players.map((p) => p.socketId);
-    const words = playerIds.map((id) => this.privateState.get<string>(room.code, id, WAI_SUBMITTED)!);
+    const words = playerIds.map((id) =>
+      this.privateState.get<string>(room.code, id, WAI_SUBMITTED)!,
+    );
 
     let shuffled: string[];
     let attempts = 0;
@@ -314,7 +321,11 @@ Output ONLY a JSON array containing exactly ${count} strings. No markdown.`;
 
   // ─── game flow actions ─────────────────────────────────────────────
 
-  private handleGameAction(room: RoomState, requesterId: string, action: GameAction): RoomState | null {
+  private handleGameAction(
+    room: RoomState,
+    requesterId: string,
+    action: GameAction,
+  ): RoomState | null {
     if (room.status !== RoomStatus.PLAYING) return null;
     const gameState = room.whoAmIState;
     if (!gameState) return null;
@@ -340,7 +351,10 @@ Output ONLY a JSON array containing exactly ${count} strings. No markdown.`;
       const currentIndex = players.findIndex((p) => p.socketId === gameState.currentTurn);
       let nextIndex = (currentIndex + 1) % players.length;
       let checked = 0;
-      while (gameState.eliminatedPlayers.includes(players[nextIndex].socketId) && checked < players.length) {
+      while (
+        gameState.eliminatedPlayers.includes(players[nextIndex].socketId) &&
+        checked < players.length
+      ) {
         nextIndex = (nextIndex + 1) % players.length;
         checked++;
       }
@@ -402,7 +416,10 @@ Output ONLY a JSON array containing exactly ${count} strings. No markdown.`;
           this.finishGame(room, gameState, null);
         } else {
           const players = this.eligiblePlayers(room);
-          if (players.findIndex((p) => p.socketId === next) <= players.findIndex((p) => p.socketId === gameState.currentTurn)) {
+          if (
+            players.findIndex((p) => p.socketId === next) <=
+            players.findIndex((p) => p.socketId === gameState.currentTurn)
+          ) {
             gameState.currentRound += 1;
             if (gameState.currentRound > gameState.maxRounds) {
               this.enterFinalGuess(room, gameState);
@@ -420,7 +437,11 @@ Output ONLY a JSON array containing exactly ${count} strings. No markdown.`;
 
   // ─── helpers ───────────────────────────────────────────────────────
 
-  private createGameState(room: RoomState, currentTurn: string, phase: WhoAmIGameState['phase']): WhoAmIGameState {
+  private createGameState(
+    room: RoomState,
+    currentTurn: string,
+    phase: WhoAmIGameState['phase'],
+  ): WhoAmIGameState {
     return {
       currentTurn,
       currentGuess: null,

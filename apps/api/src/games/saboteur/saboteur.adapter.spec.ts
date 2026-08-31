@@ -60,7 +60,9 @@ describe('SaboteurAdapter', () => {
       expect(room.saboteurState!.players[id]?.handSize).toBeGreaterThan(0);
     }
     // a mix of roles
-    const roles = room.saboteurState!.turnOrder.map((id) => privateState.get(room.code, id, 'sbRole'));
+    const roles = room.saboteurState!.turnOrder.map((id) =>
+      privateState.get(room.code, id, 'sbRole'),
+    );
     expect(roles).toContain('MINER');
     expect(roles).toContain('SABOTEUR');
   });

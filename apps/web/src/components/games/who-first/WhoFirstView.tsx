@@ -43,19 +43,21 @@ export function WhoFirstView() {
         {state.maxRounds > 0 ? ` / ${state.maxRounds}` : ''}
       </p>
 
-      {state.phase === 'COUNTDOWN' && (
-        <div className="mt-6 text-6xl font-black">{remaining}</div>
-      )}
+      {state.phase === 'COUNTDOWN' && <div className="mt-6 text-6xl font-black">{remaining}</div>}
 
-      {state.phase === 'ACTIVE' && <div className="mt-6 text-6xl font-black text-green-600">GO</div>}
+      {state.phase === 'ACTIVE' && (
+        <div className="mt-6 text-6xl font-black text-green-600">GO</div>
+      )}
 
       {state.phase === 'ROUND_RESULT' && (
         <div className="mt-6">
           <p className="text-xl font-bold">{t('whoFirst.roundWinner')}</p>
           <p className="mt-1 text-3xl font-black">{roundWinnerName ?? '-'}</p>
-          {iPressed && pressedSet && state.presses.some((p) => p.socketId === socketId && p.isPenalty) && (
-            <p className="mt-2 text-sm text-red-500">{t('whoFirst.penalty')}</p>
-          )}
+          {iPressed &&
+            pressedSet &&
+            state.presses.some((p) => p.socketId === socketId && p.isPenalty) && (
+              <p className="mt-2 text-sm text-red-500">{t('whoFirst.penalty')}</p>
+            )}
         </div>
       )}
 

@@ -26,11 +26,18 @@ The core idea is a **`GameAdapter`** interface. The platform (`GamesService` + `
 talks only to that interface and never knows a specific game. That one seam is what makes
 games pluggable and the whole thing reusable.
 
-## Included reference game
+## Included games
 
-| Game | Description | Shows |
-| --- | --- | --- |
-| **Who First** | Reaction race — press first, but not before "GO". | Generic `GAME_ACTION`, server-driven countdown timer, reconnection |
+These ship with the baseplate as working examples of the `GameAdapter` pattern:
+
+| Game          | Description                                                | Shows                                                                       |
+| ------------- | ---------------------------------------------------------- | --------------------------------------------------------------------------- |
+| **Who First** | Reaction race — press first, but not before "GO".          | Generic `GAME_ACTION`, server-driven countdown timer, reconnection          |
+| **Who Am I**  | Guess the secret word on your card using yes/no questions. | AI word generation (Gemini), in-memory word bank, per-player privacy filter |
+| **Who Know**  | Social deduction around a secret word.                     | Roles, private secret word, questioning timer, voting resolution            |
+| **Saboteur**  | Tunnel-building card game — dig for gold, trust no one.    | Full turn engine, board placement helpers, action cards, gold pick          |
+
+All are fully playable and covered by unit + end-to-end socket tests.
 
 ## What's in the box
 
@@ -106,14 +113,14 @@ mirror. Secret/role data is delivered only to the owning socket.
 interface GameAdapter {
   gameType: GameType;
   defaultConfig(room): void | Promise<void>;
-  initState(room): void;                              // create + reset
-  startGame(ctx): StartResult | null;                // may be async (AI)
-  handleAction(ctx, action): RoomState | null;       // the generic GAME_ACTION
+  initState(room): void; // create + reset
+  startGame(ctx): StartResult | null; // may be async (AI)
+  handleAction(ctx, action): RoomState | null; // the generic GAME_ACTION
   handleServerTimer(ctx, timerName): RoomState | null;
   resetGame(ctx): RoomState | null;
-  remapSocketIds(room, oldSocket, newSocket): void;   // reconnection
+  remapSocketIds(room, oldSocket, newSocket): void; // reconnection
   handleDisconnect(ctx): RoomState | null;
-  validateAction?(action): boolean;                    // optional hardening
+  validateAction?(action): boolean; // optional hardening
 }
 ```
 

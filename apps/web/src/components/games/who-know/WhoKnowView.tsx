@@ -40,8 +40,7 @@ export function WhoKnowView() {
         <h2 className="text-2xl font-black">{winnerLabel}</h2>
         {secretWord && (
           <p className="mt-3 text-sm text-neutral-500">
-            {t('gameWhoKnow.secretWordWas')}{' '}
-            <span className="font-semibold">{secretWord}</span>
+            {t('gameWhoKnow.secretWordWas')} <span className="font-semibold">{secretWord}</span>
           </p>
         )}
         {insider && room.winner === 'COMMONERS' && (

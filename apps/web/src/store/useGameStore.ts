@@ -1,13 +1,6 @@
 import { create } from 'zustand';
 import { io, Socket } from 'socket.io-client';
-import {
-  RoomState,
-  RoomStatus,
-  Role,
-  SOCKET_EVENTS,
-  AvailableRoom,
-  GameType,
-} from '@repo/types';
+import { RoomState, RoomStatus, Role, SOCKET_EVENTS, AvailableRoom, GameType } from '@repo/types';
 
 const STORAGE_KEYS = {
   roomCode: 'baseplate-roomCode',
@@ -50,10 +43,7 @@ export const useGameStore = create<GameState>((set, get) => {
       playerId: '',
     });
 
-  const emitGameAction = (
-    event: string,
-    payload: Record<string, unknown> = {},
-  ): boolean => {
+  const emitGameAction = (event: string, payload: Record<string, unknown> = {}): boolean => {
     const { socket, room, actionLoading } = get();
     if (!socket || !room) return false;
     if (actionLoading) return false;
@@ -105,9 +95,7 @@ export const useGameStore = create<GameState>((set, get) => {
       socket.on('disconnect', () => set({ connected: false }));
 
       socket.on(SOCKET_EVENTS.ROOM_STATE_UPDATED, (room: RoomState) => {
-        const isMe = room.players.find(
-          (p) => p.socketId === socket.id || p.name === get().myName,
-        );
+        const isMe = room.players.find((p) => p.socketId === socket.id || p.name === get().myName);
         if (!isMe && !get().isSpectator) return;
 
         set({
@@ -122,9 +110,7 @@ export const useGameStore = create<GameState>((set, get) => {
         }
       });
 
-      socket.on(SOCKET_EVENTS.ROLE_ASSIGNED, ({ role }: { role: Role }) =>
-        set({ myRole: role }),
-      );
+      socket.on(SOCKET_EVENTS.ROLE_ASSIGNED, ({ role }: { role: Role }) => set({ myRole: role }));
 
       socket.on(
         SOCKET_EVENTS.PRIVATE_STATE_UPDATED,
@@ -133,7 +119,15 @@ export const useGameStore = create<GameState>((set, get) => {
 
       socket.on(
         SOCKET_EVENTS.SESSION_ASSIGNED,
-        ({ code, reconnectToken, playerId }: { code: string; reconnectToken: string; playerId: string }) => {
+        ({
+          code,
+          reconnectToken,
+          playerId,
+        }: {
+          code: string;
+          reconnectToken: string;
+          playerId: string;
+        }) => {
           localStorage.setItem(STORAGE_KEYS.roomCode, code);
           localStorage.setItem(STORAGE_KEYS.reconnectToken, reconnectToken);
           set({ isSpectator: false, playerId });

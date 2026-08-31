@@ -69,7 +69,13 @@ export function SaboteurView() {
 
         let bg = 'bg-neutral-200';
         if (isStart) bg = 'bg-emerald-300';
-        else if (isGoal) bg = revealed === 'GOLD' ? 'bg-yellow-300' : revealed === 'STONE' ? 'bg-stone-400' : 'bg-amber-100';
+        else if (isGoal)
+          bg =
+            revealed === 'GOLD'
+              ? 'bg-yellow-300'
+              : revealed === 'STONE'
+                ? 'bg-stone-400'
+                : 'bg-amber-100';
         else if (cell) bg = 'bg-neutral-400';
         if (isPlacement) bg = 'bg-blue-200 ring-2 ring-blue-400';
 
@@ -91,7 +97,15 @@ export function SaboteurView() {
             className={`aspect-square rounded border border-black/10 text-[10px] ${bg} ${isPlacement ? 'cursor-pointer' : ''}`}
             title={key}
           >
-            {isStart ? 'S' : isGoal ? (revealed === 'GOLD' ? '💰' : revealed === 'STONE' ? '🪨' : '?') : ''}
+            {isStart
+              ? 'S'
+              : isGoal
+                ? revealed === 'GOLD'
+                  ? '💰'
+                  : revealed === 'STONE'
+                    ? '🪨'
+                    : '?'
+                : ''}
           </button>,
         );
       }
@@ -130,8 +144,14 @@ export function SaboteurView() {
       );
     }
 
-    if ((phase === SaboteurPhase.ROUND_END || phase === SaboteurPhase.GAME_OVER) && state.roundResult) {
-      const winner = state.roundResult.winnerRole === 'SABOTEUR' ? t('gameSaboteur.saboteursWin') : t('gameSaboteur.minersWin');
+    if (
+      (phase === SaboteurPhase.ROUND_END || phase === SaboteurPhase.GAME_OVER) &&
+      state.roundResult
+    ) {
+      const winner =
+        state.roundResult.winnerRole === 'SABOTEUR'
+          ? t('gameSaboteur.saboteursWin')
+          : t('gameSaboteur.minersWin');
       return (
         <div className="rounded-lg bg-neutral-100 p-4 text-center">
           <p className="text-lg font-bold">{winner}</p>
@@ -173,7 +193,9 @@ export function SaboteurView() {
 
       <div className="mt-3 rounded-xl border border-neutral-200 bg-white p-3">
         <div className="text-xs font-medium text-neutral-500">
-          {role === SaboteurRole.SABOTEUR ? t('gameSaboteur.roleSaboteur') : t('gameSaboteur.roleMiner')}
+          {role === SaboteurRole.SABOTEUR
+            ? t('gameSaboteur.roleSaboteur')
+            : t('gameSaboteur.roleMiner')}
         </div>
         <div className="mt-2 grid grid-cols-9 gap-1">{renderBoard()}</div>
       </div>
@@ -187,7 +209,11 @@ export function SaboteurView() {
             <button
               key={i}
               onClick={() => setSelCard(selCard === i ? null : i)}
-              className={selCard === i ? 'rounded-lg border-2 border-blue-500 px-3 py-2 text-sm' : 'rounded-lg border border-neutral-300 px-3 py-2 text-sm hover:border-blue-400'}
+              className={
+                selCard === i
+                  ? 'rounded-lg border-2 border-blue-500 px-3 py-2 text-sm'
+                  : 'rounded-lg border border-neutral-300 px-3 py-2 text-sm hover:border-blue-400'
+              }
             >
               {card.cardId.replace(/^path-|^action-/, '')}
             </button>
@@ -200,7 +226,8 @@ export function SaboteurView() {
               <p className="text-xs text-neutral-500">{t('gameSaboteur.placeOnBoard')}</p>
             ) : isMyAction ? (
               <div className="space-y-2 text-sm">
-                {(actionKind === SaboteurActionKind.BREAK || actionKind === SaboteurActionKind.REPAIR) && (
+                {(actionKind === SaboteurActionKind.BREAK ||
+                  actionKind === SaboteurActionKind.REPAIR) && (
                   <>
                     <p className="text-xs text-neutral-500">{t('gameSaboteur.chooseTarget')}</p>
                     <div className="flex flex-wrap gap-2">
@@ -210,7 +237,11 @@ export function SaboteurView() {
                           <button
                             key={id}
                             onClick={() => setSelTarget(selTarget === id ? '' : id)}
-                            className={selTarget === id ? 'rounded-lg bg-blue-500 px-3 py-1.5 text-white' : 'rounded-lg border border-neutral-300 px-3 py-1.5'}
+                            className={
+                              selTarget === id
+                                ? 'rounded-lg bg-blue-500 px-3 py-1.5 text-white'
+                                : 'rounded-lg border border-neutral-300 px-3 py-1.5'
+                            }
                           >
                             {players.find((p) => p === id) ?? id}
                           </button>
@@ -219,7 +250,10 @@ export function SaboteurView() {
                     <button
                       disabled={!selTarget}
                       onClick={() => {
-                        gameAction('PLAY_ACTION', { cardIndex: selCard, targetPlayerId: selTarget });
+                        gameAction('PLAY_ACTION', {
+                          cardIndex: selCard,
+                          targetPlayerId: selTarget,
+                        });
                         setSelCard(null);
                         setSelTarget('');
                       }}
@@ -237,7 +271,11 @@ export function SaboteurView() {
                         <button
                           key={g}
                           onClick={() => setSelGoal(selGoal === g ? null : g)}
-                          className={selGoal === g ? 'rounded-lg bg-blue-500 px-3 py-1.5 text-white' : 'rounded-lg border border-neutral-300 px-3 py-1.5'}
+                          className={
+                            selGoal === g
+                              ? 'rounded-lg bg-blue-500 px-3 py-1.5 text-white'
+                              : 'rounded-lg border border-neutral-300 px-3 py-1.5'
+                          }
                         >
                           {g + 1}
                         </button>
@@ -257,7 +295,9 @@ export function SaboteurView() {
                   </>
                 )}
                 {actionKind === SaboteurActionKind.ROCKFALL && (
-                  <p className="text-xs text-neutral-500">ROCKFALL: (target selection via board not wired) — discard instead</p>
+                  <p className="text-xs text-neutral-500">
+                    ROCKFALL: (target selection via board not wired) — discard instead
+                  </p>
                 )}
               </div>
             ) : null}

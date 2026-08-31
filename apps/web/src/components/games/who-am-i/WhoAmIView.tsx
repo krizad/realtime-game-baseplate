@@ -25,18 +25,14 @@ export function WhoAmIView() {
   const [wordInput, setWordInput] = useState('');
   const [guessInput, setGuessInput] = useState('');
 
-  const categories = useMemo(
-    () => getCategories(language as 'en' | 'th'),
-    [language],
-  );
+  const categories = useMemo(() => getCategories(language as 'en' | 'th'), [language]);
 
   if (!room) return null;
   const state = room.whoAmIState;
   const isHost = room.roomHostId === socketId;
   const isPlayer = room.players.some((p) => p.socketId === socketId && !p.isViewer);
   const visibleWords = (privateState as Record<string, unknown>)['waiVisibleWords'] as
-    | Record<string, string>
-    | undefined;
+    Record<string, string> | undefined;
 
   // ---- Lobby config ----
   if (room.status === RoomStatus.LOBBY) {
@@ -62,7 +58,9 @@ export function WhoAmIView() {
                         : 'border-neutral-300 hover:border-neutral-400',
                     )}
                   >
-                    {t(`gameWhoAmI.mode${m === 'HOST_INPUT' ? 'Host' : m === 'RANDOM' ? 'Random' : m === 'PLAYER_INPUT' ? 'Player' : 'Ai'}`)}
+                    {t(
+                      `gameWhoAmI.mode${m === 'HOST_INPUT' ? 'Host' : m === 'RANDOM' ? 'Random' : m === 'PLAYER_INPUT' ? 'Player' : 'Ai'}`,
+                    )}
                   </button>
                 ))}
               </div>
@@ -107,7 +105,9 @@ export function WhoAmIView() {
       <div className="mx-auto w-full max-w-xl px-4 py-8 text-center">
         <h2 className="text-2xl font-black">{t('gameWhoAmI.gameOver')}</h2>
         <p className="mt-1 text-sm text-neutral-500">
-          {state?.winner ? `${t('gameWhoAmI.winner')}: ${playerName(state.winner)}` : t('gameWhoAmI.noWinner')}
+          {state?.winner
+            ? `${t('gameWhoAmI.winner')}: ${playerName(state.winner)}`
+            : t('gameWhoAmI.noWinner')}
         </p>
         {state?.revealedWords && (
           <div className="mt-6 rounded-xl border border-neutral-200 bg-white p-4 text-left">
@@ -137,7 +137,8 @@ export function WhoAmIView() {
   if (!state) return null;
   const isMyTurn = state.currentTurn === socketId;
   const isCollecting = state.phase === 'COLLECTING_WORDS';
-  const submitted = (privateState as Record<string, unknown>)['waiSubmitted'] as boolean | undefined;
+  const submitted = (privateState as Record<string, unknown>)['waiSubmitted'] as
+    boolean | undefined;
 
   return (
     <div className="mx-auto w-full max-w-xl px-4 py-6">
@@ -189,8 +190,12 @@ export function WhoAmIView() {
                 {t('gameWhoAmI.submit')}
               </button>
             </div>
-            {submitted && <p className="mt-2 text-sm text-green-600">{t('gameWhoAmI.wordSubmitted')}</p>}
-            {!submitted && <p className="mt-2 text-xs text-neutral-400">{t('gameWhoAmI.waitingForAll')}</p>}
+            {submitted && (
+              <p className="mt-2 text-sm text-green-600">{t('gameWhoAmI.wordSubmitted')}</p>
+            )}
+            {!submitted && (
+              <p className="mt-2 text-xs text-neutral-400">{t('gameWhoAmI.waitingForAll')}</p>
+            )}
           </div>
         ) : state.phase === 'AWAITING_HOST_INPUT' ? (
           <p className="text-sm text-neutral-500">{t('gameWhoAmI.modeHost')}</p>

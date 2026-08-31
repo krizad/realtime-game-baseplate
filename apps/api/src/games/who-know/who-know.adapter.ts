@@ -82,7 +82,11 @@ export class WhoKnowAdapter implements GameAdapter {
     }
     if (action.type === 'STOP_TIMER') return this.stopTimer(room, requesterId);
     if (action.type === 'END_QUESTIONING') {
-      return this.endQuestioning(room, requesterId, (action.payload as { timeout?: boolean })?.timeout);
+      return this.endQuestioning(
+        room,
+        requesterId,
+        (action.payload as { timeout?: boolean })?.timeout,
+      );
     }
     if (action.type === 'SUBMIT_VOTE') {
       const targetId = (action.payload as { targetId?: string })?.targetId ?? '';
@@ -190,7 +194,11 @@ export class WhoKnowAdapter implements GameAdapter {
     return room;
   }
 
-  private endQuestioning(room: RoomState, requesterId: string, timeout?: boolean): RoomState | null {
+  private endQuestioning(
+    room: RoomState,
+    requesterId: string,
+    timeout?: boolean,
+  ): RoomState | null {
     if (room.status !== RoomStatus.QUESTIONING) return null;
     if (this.getRole(room, requesterId) !== Role.Host) return null;
 
@@ -268,7 +276,11 @@ export class WhoKnowAdapter implements GameAdapter {
     return false;
   }
 
-  private remapVotes(votes: Record<string, string>, oldSocketId: string, newSocketId: string): void {
+  private remapVotes(
+    votes: Record<string, string>,
+    oldSocketId: string,
+    newSocketId: string,
+  ): void {
     if (votes[oldSocketId]) {
       votes[newSocketId] = votes[oldSocketId];
       delete votes[oldSocketId];

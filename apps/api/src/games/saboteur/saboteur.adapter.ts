@@ -38,7 +38,14 @@ const SB_ROOM_LEFTOVER_ROLE = 'sbRoomLeftoverRole';
 const MIN_PLAYERS = 3;
 const MAX_PLAYERS = 10;
 
-const VALID_ACTIONS = ['PLACE_PATH', 'PLAY_ACTION', 'DISCARD', 'PICK_GOLD', 'NEXT_ROUND', 'END_MATCH'];
+const VALID_ACTIONS = [
+  'PLACE_PATH',
+  'PLAY_ACTION',
+  'DISCARD',
+  'PICK_GOLD',
+  'NEXT_ROUND',
+  'END_MATCH',
+];
 
 interface HandCard {
   cardId: string;
@@ -154,7 +161,12 @@ export class SaboteurAdapter implements GameAdapter {
     const state = room.saboteurState;
     const enabled = room.config.saboteurTurnTimerEnabled;
     const seconds = room.config.saboteurTurnTimerSeconds ?? 60;
-    if (!enabled || !state || state.currentPhase !== SaboteurPhase.PLAYING || !state.activePlayerId) {
+    if (
+      !enabled ||
+      !state ||
+      state.currentPhase !== SaboteurPhase.PLAYING ||
+      !state.activePlayerId
+    ) {
       return null;
     }
     return { name: 'saboteur', deadline: Date.now() + seconds * 1000 };
@@ -185,7 +197,8 @@ export class SaboteurAdapter implements GameAdapter {
   }
   private getPeekedGoals(room: RoomState, socketId: string): Record<string, SaboteurGoalContent> {
     return (
-      this.privateState.get<Record<string, SaboteurGoalContent>>(room.code, socketId, SB_PEEKED) ?? {}
+      this.privateState.get<Record<string, SaboteurGoalContent>>(room.code, socketId, SB_PEEKED) ??
+      {}
     );
   }
   private getDeck(room: RoomState): string[] {
@@ -232,7 +245,8 @@ export class SaboteurAdapter implements GameAdapter {
     const handSize = SABOTEUR_HAND_SIZE_TABLE[turnOrder.length] ?? 4;
 
     const prevScores: Record<string, number> = {};
-    for (const [id, p] of Object.entries(room.saboteurState?.players ?? {})) prevScores[id] = p.score;
+    for (const [id, p] of Object.entries(room.saboteurState?.players ?? {}))
+      prevScores[id] = p.score;
 
     this.clearRoundPrivateData(room);
     this.assignRoles(room, turnOrder);
@@ -242,7 +256,8 @@ export class SaboteurAdapter implements GameAdapter {
 
     const deck = this.buildDrawPile();
     this.setDeck(room, deck);
-    if (this.getGoldDeck(room).length === 0) this.setGoldDeck(room, this.shuffle(SABOTEUR_GOLD_DECK));
+    if (this.getGoldDeck(room).length === 0)
+      this.setGoldDeck(room, this.shuffle(SABOTEUR_GOLD_DECK));
 
     const starterIndex = (roundNumber - 1) % Math.max(turnOrder.length, 1);
 
@@ -317,7 +332,10 @@ export class SaboteurAdapter implements GameAdapter {
     handSize: number,
     prevScores: Record<string, number>,
   ): Record<string, { id: string; score: number; handSize: number; brokenTools: SaboteurTool[] }> {
-    const players: Record<string, { id: string; score: number; handSize: number; brokenTools: SaboteurTool[] }> = {};
+    const players: Record<
+      string,
+      { id: string; score: number; handSize: number; brokenTools: SaboteurTool[] }
+    > = {};
     for (const id of turnOrder) {
       players[id] = { id, score: prevScores[id] ?? 0, handSize, brokenTools: [] };
       this.setHand(room, id, []);
@@ -489,7 +507,9 @@ export class SaboteurAdapter implements GameAdapter {
         const eligible = action.tools!.filter((t) => target.brokenTools.includes(t));
         if (eligible.length === 0) return false;
         const chosen =
-          payload.repairTool && eligible.includes(payload.repairTool) ? payload.repairTool : eligible[0];
+          payload.repairTool && eligible.includes(payload.repairTool)
+            ? payload.repairTool
+            : eligible[0];
         target.brokenTools = target.brokenTools.filter((t) => t !== chosen);
         return true;
       }
@@ -507,7 +527,11 @@ export class SaboteurAdapter implements GameAdapter {
         if (!Number.isInteger(targetX) || !Number.isInteger(targetY)) return false;
         const key = saboteurCellKey(targetX!, targetY!);
         const cell = state.board[key];
-        if (!cell || cell.cardId === SABOTEUR_START_CARD.id || cell.cardId === SABOTEUR_GOAL_CARD.id) {
+        if (
+          !cell ||
+          cell.cardId === SABOTEUR_START_CARD.id ||
+          cell.cardId === SABOTEUR_GOAL_CARD.id
+        ) {
           return false;
         }
         delete state.board[key];
@@ -522,13 +546,33 @@ export class SaboteurAdapter implements GameAdapter {
     room: RoomState,
     playerId: string,
     def: SaboteurCardDef,
-    payload: { targetPlayerId?: string; repairTool?: SaboteurTool; goalIndex?: number; targetX?: number; targetY?: number },
+    payload: {
+      targetPlayerId?: string;
+      repairTool?: SaboteurTool;
+      goalIndex?: number;
+      targetX?: number;
+      targetY?: number;
+    },
   ): void {
     const action = def.action!;
-    if (action.kind === SaboteurActionKind.BREAK) this.pushLog(room, { playerId, kind: 'BREAK', tool: action.tools![0], targetId: payload.targetPlayerId });
-    else if (action.kind === SaboteurActionKind.REPAIR) this.pushLog(room, { playerId, kind: 'REPAIR', tool: payload.repairTool ?? action.tools![0], targetId: payload.targetPlayerId });
-    else if (action.kind === SaboteurActionKind.MAP) this.pushLog(room, { playerId, kind: 'MAP', goalIndex: payload.goalIndex });
-    else if (action.kind === SaboteurActionKind.ROCKFALL) this.pushLog(room, { playerId, kind: 'ROCKFALL', x: payload.targetX, y: payload.targetY });
+    if (action.kind === SaboteurActionKind.BREAK)
+      this.pushLog(room, {
+        playerId,
+        kind: 'BREAK',
+        tool: action.tools![0],
+        targetId: payload.targetPlayerId,
+      });
+    else if (action.kind === SaboteurActionKind.REPAIR)
+      this.pushLog(room, {
+        playerId,
+        kind: 'REPAIR',
+        tool: payload.repairTool ?? action.tools![0],
+        targetId: payload.targetPlayerId,
+      });
+    else if (action.kind === SaboteurActionKind.MAP)
+      this.pushLog(room, { playerId, kind: 'MAP', goalIndex: payload.goalIndex });
+    else if (action.kind === SaboteurActionKind.ROCKFALL)
+      this.pushLog(room, { playerId, kind: 'ROCKFALL', x: payload.targetX, y: payload.targetY });
   }
 
   private discard(room: RoomState, playerId: string, cardIndex: number): RoomState | null {
@@ -563,7 +607,11 @@ export class SaboteurAdapter implements GameAdapter {
 
   // ---------- Resolution ----------
 
-  private afterPlayResolved(room: RoomState, playerId: string, revealedGoalKeys: string[]): RoomState | null {
+  private afterPlayResolved(
+    room: RoomState,
+    playerId: string,
+    revealedGoalKeys: string[],
+  ): RoomState | null {
     const state = room.saboteurState!;
     this.drawCard(room, playerId);
     this.syncHandSizes(room);
@@ -618,7 +666,14 @@ export class SaboteurAdapter implements GameAdapter {
     this.setGoldDeck(room, goldDeck);
 
     state.currentPhase = SaboteurPhase.GOLD_PICK;
-    state.roundResult = { winnerRole: SaboteurRole.MINER, revealedGoalIndex, goldPool, pickOrder, currentPickerId: pickOrder[0] ?? null, picks: {} };
+    state.roundResult = {
+      winnerRole: SaboteurRole.MINER,
+      revealedGoalIndex,
+      goldPool,
+      pickOrder,
+      currentPickerId: pickOrder[0] ?? null,
+      picks: {},
+    };
     this.pushLog(room, { playerId: finderId, kind: 'MINERS_WIN', goalIndex: revealedGoalIndex });
   }
 
@@ -647,11 +702,17 @@ export class SaboteurAdapter implements GameAdapter {
 
   private endRoundSaboteursWin(room: RoomState): void {
     const state = room.saboteurState!;
-    const saboteurs = state.turnOrder.filter((id) => this.getRole(room, id) === SaboteurRole.SABOTEUR);
+    const saboteurs = state.turnOrder.filter(
+      (id) => this.getRole(room, id) === SaboteurRole.SABOTEUR,
+    );
     const bonus = saboteurs.length === 1 ? 4 : 3;
 
     state.currentPhase = SaboteurPhase.ROUND_END;
-    state.roundResult = { winnerRole: SaboteurRole.SABOTEUR, revealedGoalIndex: null, saboteurBonus: bonus };
+    state.roundResult = {
+      winnerRole: SaboteurRole.SABOTEUR,
+      revealedGoalIndex: null,
+      saboteurBonus: bonus,
+    };
     for (const id of saboteurs) {
       const player = state.players[id];
       if (player) player.score += bonus;
@@ -683,7 +744,10 @@ export class SaboteurAdapter implements GameAdapter {
         if (p.score > best) best = p.score;
       }
       state.currentPhase = SaboteurPhase.GAME_OVER;
-      state.finalResults = { scores, winnerIds: Object.keys(scores).filter((id) => scores[id] === best) };
+      state.finalResults = {
+        scores,
+        winnerIds: Object.keys(scores).filter((id) => scores[id] === best),
+      };
       return room;
     }
 

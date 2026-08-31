@@ -70,7 +70,11 @@ export interface GameAdapter {
    * state and passes it here; return a filtered copy to withhold secret fields
    * (e.g. a player's own card). Returning nothing sends the data unmodified.
    */
-  filterPrivateState?(room: RoomState, socketId: string, data: Record<string, unknown>): Record<string, unknown>;
+  filterPrivateState?(
+    room: RoomState,
+    socketId: string,
+    data: Record<string, unknown>,
+  ): Record<string, unknown>;
 
   /** Reset to a fresh game. Return the updated room or null to reject. */
   resetGame(ctx: GameContext): RoomState | null;

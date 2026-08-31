@@ -59,7 +59,10 @@ describe('WhoKnowAdapter', () => {
   it('only the Host can set the secret word', () => {
     const room = makeRoom();
     adapter.startGame(ctx(room, 'host-1'));
-    const setByHost = adapter.handleAction(ctx(room, 'host-1'), action('SET_WORD', { word: 'Banana' }));
+    const setByHost = adapter.handleAction(
+      ctx(room, 'host-1'),
+      action('SET_WORD', { word: 'Banana' }),
+    );
     expect(setByHost?.status).toBe(RoomStatus.QUESTIONING);
     expect(setByHost?.endTime).toBeDefined();
   });
@@ -103,10 +106,15 @@ describe('WhoKnowAdapter', () => {
 
     // The Know player votes for a commoner; everyone else votes for the Know player.
     const voters = room.players.filter(
-      (p) => privateState.get<Role>(room.code, p.socketId, 'wkRole') !== Role.Host && p.connected !== false,
+      (p) =>
+        privateState.get<Role>(room.code, p.socketId, 'wkRole') !== Role.Host &&
+        p.connected !== false,
     );
     for (const v of voters) {
-      const target = v.socketId === knowId ? room.players.find((p) => p.socketId !== v.socketId && p.socketId !== hostId)!.socketId : knowId;
+      const target =
+        v.socketId === knowId
+          ? room.players.find((p) => p.socketId !== v.socketId && p.socketId !== hostId)!.socketId
+          : knowId;
       adapter.handleAction(ctx(room, v.socketId), action('SUBMIT_VOTE', { targetId: target }));
     }
 

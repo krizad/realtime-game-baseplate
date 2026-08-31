@@ -84,7 +84,10 @@ describe('WhoFirstAdapter', () => {
     adapter.initState(room);
     adapter.startGame(ctx(room, 'host-1'));
 
-    const updated = adapter.handleAction(ctx(room, 'p2'), { code: room.code, type: 'PRESS_BUTTON' });
+    const updated = adapter.handleAction(ctx(room, 'p2'), {
+      code: room.code,
+      type: 'PRESS_BUTTON',
+    });
     // early press counts as penalty and resolves the round
     expect(updated?.whoFirstState?.presses[0].isPenalty).toBe(true);
     expect(updated?.whoFirstState?.phase).toBe('ROUND_RESULT');

@@ -272,7 +272,12 @@ export class GamesService {
     this.privateStateService.clearRoom(code);
   }
 
-  getAvailableRooms(): { code: string; gameType: GameType; hostName: string; playerCount: number }[] {
+  getAvailableRooms(): {
+    code: string;
+    gameType: GameType;
+    hostName: string;
+    playerCount: number;
+  }[] {
     const availableRooms = [];
     for (const room of this.rooms.values()) {
       if (room.status === RoomStatus.LOBBY) {
@@ -287,7 +292,11 @@ export class GamesService {
     return availableRooms;
   }
 
-  updateConfig(code: string, requesterId: string, config: Partial<RoomState['config']>): RoomState | null {
+  updateConfig(
+    code: string,
+    requesterId: string,
+    config: Partial<RoomState['config']>,
+  ): RoomState | null {
     const room = this.rooms.get(code);
     if (!room || room.status !== RoomStatus.LOBBY) return null;
     if (room.roomHostId !== requesterId) return null;
@@ -361,7 +370,10 @@ export class GamesService {
 
   // --- Delegation to adapters ---
 
-  async startGame(code: string, requesterId: string): Promise<{ room: RoomState; roles?: Record<string, Record<string, unknown>> } | null> {
+  async startGame(
+    code: string,
+    requesterId: string,
+  ): Promise<{ room: RoomState; roles?: Record<string, Record<string, unknown>> } | null> {
     const room = this.rooms.get(code);
     if (!room) return null;
 
@@ -426,7 +438,12 @@ export class GamesService {
   }
 
   /** Convenience for games that expose server timers (e.g. Who First countdown). */
-  applyTimer(code: string, timerName: string, deadline: number, onFire: () => RoomState | null): void {
+  applyTimer(
+    code: string,
+    timerName: string,
+    deadline: number,
+    onFire: () => RoomState | null,
+  ): void {
     this.roomTimerService.schedule(code, timerName, deadline, () => {
       const updatedRoom = onFire();
       if (updatedRoom) this.rooms.set(code, updatedRoom);
