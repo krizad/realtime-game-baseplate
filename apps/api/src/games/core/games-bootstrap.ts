@@ -4,6 +4,7 @@ import { GameAdapter } from './game-adapter';
 import { WhoFirstAdapter } from '../who-first/who-first.adapter';
 import { WhoAmIAdapter } from '../who-am-i/who-am-i.adapter';
 import { WhoKnowAdapter } from '../who-know/who-know.adapter';
+import { SaboteurAdapter } from '../saboteur/saboteur.adapter';
 
 /**
  * Single place to register every game adapter. Add a new game by:
@@ -19,9 +20,10 @@ export class GamesBootstrap implements OnApplicationBootstrap {
     whoFirstAdapter: WhoFirstAdapter,
     whoAmIAdapter: WhoAmIAdapter,
     whoKnowAdapter: WhoKnowAdapter,
+    saboteurAdapter: SaboteurAdapter,
   ) {
     // [REGISTER-GAMES] Add new GameAdapters here.
-    this.adapters = [whoFirstAdapter, whoAmIAdapter, whoKnowAdapter];
+    this.adapters = [whoFirstAdapter, whoAmIAdapter, whoKnowAdapter, saboteurAdapter];
   }
 
   onApplicationBootstrap(): void {

@@ -13,4 +13,5 @@ export const SUPPORTED_GAME_TYPES: GameType[] = [
   GameType.WHO_FIRST,
   GameType.WHO_AM_I,
   GameType.WHO_KNOW,
+  GameType.SABOTEUR,
 ];

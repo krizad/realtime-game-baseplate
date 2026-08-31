@@ -125,4 +125,25 @@ export interface Dictionary {
     youAreCommoner: string;
     hostSetup: string;
   };
+  gameSaboteur: {
+    round: string;
+    yourTurn: string;
+    waitingTurn: string;
+    yourRole: string;
+    roleMiner: string;
+    roleSaboteur: string;
+    yourHand: string;
+    discard: string;
+    chooseTarget: string;
+    placeOnBoard: string;
+    goldPick: string;
+    pickGold: string;
+    minersWin: string;
+    saboteursWin: string;
+    nextRound: string;
+    gameOver: string;
+    scores: string;
+    log: string;
+    stock: string;
+  };
 }
