@@ -60,9 +60,13 @@ All are fully playable and covered by unit + end-to-end socket tests.
 
 ## Getting started
 
+> **No `.env` and no database required.** The Who Am I "AI generated" mode is
+> the one optional extra — set `GEMINI_API_KEY` only if you want it; everything
+> else runs without configuration.
+
 ### Prerequisites
 
-- Node.js ≥ 20.19.0
+- Node.js ≥ 20.19.0 (see `.nvmrc`)
 - pnpm 9.1.0 (or use `make`/Docker if you prefer)
 
 ### Run with pnpm (Turborepo) — zero config
@@ -139,12 +143,15 @@ interface GameAdapter {
   resetGame(ctx): RoomState | null;
   remapSocketIds(room, oldSocket, newSocket): void; // reconnection
   handleDisconnect(ctx): RoomState | null;
+  filterPrivateState?(room, socketId, data); // privacy gate
   validateAction?(action): boolean; // optional hardening
 }
 ```
 
 `GameContext` carries `room`, `requesterId`, `playerId`, `isHost`, `isViewer` so a game can
 make server-authoritative decisions without touching the socket layer.
+
+The rationale for this design is recorded in [ADR-0001](docs/adr/0001-game-adapter.md).
 
 ## Adding a new game (3 steps)
 
