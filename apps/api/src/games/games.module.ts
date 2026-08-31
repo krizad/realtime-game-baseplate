@@ -7,6 +7,7 @@ import { PrivateStateService } from './private-state.service';
 import { PlayerSessionService } from './player-session.service';
 import { RoomTimerService } from './room-timer.service';
 import { WhoFirstAdapter } from './who-first/who-first.adapter';
+import { WhoAmIAdapter } from './who-am-i/who-am-i.adapter';
 
 @Module({
   providers: [
@@ -18,6 +19,7 @@ import { WhoFirstAdapter } from './who-first/who-first.adapter';
     PlayerSessionService,
     RoomTimerService,
     WhoFirstAdapter,
+    WhoAmIAdapter,
   ],
   exports: [GamesService, GameRegistry, RoomTimerService, PrivateStateService],
 })

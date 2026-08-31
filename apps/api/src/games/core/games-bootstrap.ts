@@ -2,6 +2,7 @@ import { Injectable, OnApplicationBootstrap } from '@nestjs/common';
 import { GameRegistry } from './game-registry';
 import { GameAdapter } from './game-adapter';
 import { WhoFirstAdapter } from '../who-first/who-first.adapter';
+import { WhoAmIAdapter } from '../who-am-i/who-am-i.adapter';
 
 /**
  * Single place to register every game adapter. Add a new game by:
@@ -15,9 +16,10 @@ export class GamesBootstrap implements OnApplicationBootstrap {
   constructor(
     private readonly registry: GameRegistry,
     whoFirstAdapter: WhoFirstAdapter,
+    whoAmIAdapter: WhoAmIAdapter,
   ) {
     // [REGISTER-GAMES] Add new GameAdapters here.
-    this.adapters = [whoFirstAdapter];
+    this.adapters = [whoFirstAdapter, whoAmIAdapter];
   }
 
   onApplicationBootstrap(): void {

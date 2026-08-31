@@ -11,4 +11,5 @@ export const SUPPORTED_GAME_TYPES: GameType[] = [
   // Registered game adapters. Add a game here (and in the api GameAdapter
   // registry) to make it selectable on the home screen.
   GameType.WHO_FIRST,
+  GameType.WHO_AM_I,
 ];

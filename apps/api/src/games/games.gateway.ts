@@ -266,9 +266,13 @@ export class GamesGateway implements OnGatewayConnection, OnGatewayDisconnect {
   }
 
   private emitPrivateStates(room: RoomState): void {
+    const adapter = this.gamesService.getAdapter(room.gameType);
     for (const player of room.players) {
       const data = this.privateStateService.getSocketData(room.code, player.socketId);
-      this.server.to(player.socketId).emit(SOCKET_EVENTS.PRIVATE_STATE_UPDATED, { data });
+      const filtered = adapter.filterPrivateState?.(room, player.socketId, data) ?? data;
+      this.server.to(player.socketId).emit(SOCKET_EVENTS.PRIVATE_STATE_UPDATED, {
+        data: filtered,
+      });
     }
   }
 

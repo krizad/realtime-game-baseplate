@@ -68,4 +68,38 @@ export interface Dictionary {
     waitingResult: string;
     hostStartsPrompt: string;
   };
+  gameWhoAmI: {
+    yourWord: string;
+    round: string;
+    wordMode: string;
+    modeRandom: string;
+    modePlayer: string;
+    modeAi: string;
+    modeHost: string;
+    category: string;
+    categoriesLoading: string;
+    rounds: string;
+    submitYourWord: string;
+    wordPlaceholder: string;
+    submit: string;
+    wordSubmitted: string;
+    waitingForAll: string;
+    yourTurn: string;
+    waitingVotes: string;
+    endTurn: string;
+    guessPlaceholder: string;
+    guess: string;
+    votePrompt: string;
+    voteCast: string;
+    youAreEliminated: string;
+    waitingGuess: string;
+    gameOver: string;
+    noWinner: string;
+    winner: string;
+    revealedWords: string;
+    playAgain: string;
+    isGuessCorrect: string;
+    correct: string;
+    incorrect: string;
+  };
 }

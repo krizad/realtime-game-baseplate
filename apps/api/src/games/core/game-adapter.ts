@@ -65,6 +65,13 @@ export interface GameAdapter {
   /** Remap socket references inside game state after a reconnection. */
   remapSocketIds(room: RoomState, oldSocketId: string, newSocketId: string): void;
 
+  /**
+   * Optional per-player privacy filter. The platform gathers a player's private
+   * state and passes it here; return a filtered copy to withhold secret fields
+   * (e.g. a player's own card). Returning nothing sends the data unmodified.
+   */
+  filterPrivateState?(room: RoomState, socketId: string, data: Record<string, unknown>): Record<string, unknown>;
+
   /** Reset to a fresh game. Return the updated room or null to reject. */
   resetGame(ctx: GameContext): RoomState | null;
 
