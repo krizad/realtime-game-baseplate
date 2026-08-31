@@ -1,0 +1,28 @@
+import { Injectable, OnApplicationBootstrap } from '@nestjs/common';
+import { GameRegistry } from './game-registry';
+import { GameAdapter } from './game-adapter';
+import { WhoFirstAdapter } from '../who-first/who-first.adapter';
+
+/**
+ * Single place to register every game adapter. Add a new game by:
+ *   1. implementing a GameAdapter for it,
+ *   2. adding it to the `adapters` array below (and to GamesModule providers).
+ */
+@Injectable()
+export class GamesBootstrap implements OnApplicationBootstrap {
+  private readonly adapters: GameAdapter[];
+
+  constructor(
+    private readonly registry: GameRegistry,
+    whoFirstAdapter: WhoFirstAdapter,
+  ) {
+    // [REGISTER-GAMES] Add new GameAdapters here.
+    this.adapters = [whoFirstAdapter];
+  }
+
+  onApplicationBootstrap(): void {
+    for (const adapter of this.adapters) {
+      this.registry.register(adapter);
+    }
+  }
+}

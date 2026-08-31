@@ -70,4 +70,18 @@ export const en: Dictionary = {
     no: 'No',
     you: 'You',
   },
+  whoFirst: {
+    round: 'Round',
+    ready: 'Get ready…',
+    go: 'GO!',
+    press: 'Press!',
+    pressed: 'Pressed!',
+    penalty: 'Too early!',
+    roundWinner: 'Round winner',
+    nextRound: 'Next round',
+    endGame: 'End game',
+    gameOver: 'Game over',
+    waitingResult: 'Waiting for results…',
+    hostStartsPrompt: 'Host starts the next round',
+  },
 };

@@ -70,4 +70,18 @@ export const th: Dictionary = {
     no: 'ไม่',
     you: 'คุณ',
   },
+  whoFirst: {
+    round: 'รอบที่',
+    ready: 'เตรียมตัว…',
+    go: 'ไป!',
+    press: 'กดเลย!',
+    pressed: 'กดแล้ว!',
+    penalty: 'เร็วเกินไป!',
+    roundWinner: 'ผู้ชนะรอบนี้',
+    nextRound: 'รอบต่อไป',
+    endGame: 'จบเกม',
+    gameOver: 'จบเกมแล้ว',
+    waitingResult: 'รอผล…',
+    hostStartsPrompt: 'เจ้าของห้องเริ่มรอบถัดไป',
+  },
 };

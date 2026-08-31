@@ -54,4 +54,18 @@ export interface Dictionary {
     no: string;
     you: string;
   };
+  whoFirst: {
+    round: string;
+    ready: string;
+    go: string;
+    press: string;
+    pressed: string;
+    penalty: string;
+    roundWinner: string;
+    nextRound: string;
+    endGame: string;
+    gameOver: string;
+    waitingResult: string;
+    hostStartsPrompt: string;
+  };
 }

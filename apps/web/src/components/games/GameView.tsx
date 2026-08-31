@@ -3,6 +3,7 @@
 import { RoomStatus, GameType } from '@repo/types';
 import { useGameStore } from '@/store/useGameStore';
 import { useTranslate } from '@/hooks/useTranslate';
+import { WhoFirstView } from './who-first/WhoFirstView';
 
 /**
  * Maps a running game (room.gameType) to its view component. Ported games
@@ -31,6 +32,12 @@ export function GameView() {
   }
 
   switch (room.gameType) {
+    case GameType.WHO_FIRST:
+      return (
+        <div className="flex flex-1 flex-col">
+          <WhoFirstView />
+        </div>
+      );
     default:
       return (
         <div className="flex flex-1 flex-col">
